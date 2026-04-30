@@ -1,0 +1,15 @@
+{
+  "name": "playwright-bstack-cap-audit",
+  "version": "1.0.0",
+  "description": "Audits which BrowserStack Selenium capabilities actually work in Playwright",
+  "scripts": {
+    "audit": "node audit.js",
+    "test:sdk": "npx browserstack-node-sdk playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.42.1",
+    "browserstack-node-sdk": "^1.0.0",
+    "exceljs": "^4.4.0",
+    "playwright": "1.42.1"
+  }
+}

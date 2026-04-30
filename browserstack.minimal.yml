@@ -1,0 +1,18 @@
+userName: ${BROWSERSTACK_USERNAME}
+accessKey: ${BROWSERSTACK_ACCESS_KEY}
+
+framework: playwright
+source: node-js-playwright-sample-sdk:v1
+
+projectName: playwright-minimal-test
+buildName: playwright-minimal-test
+
+platforms:
+  - os: Windows
+    osVersion: 11
+    browserName: chrome
+    browserVersion: latest
+
+parallelsPerPlatform: 1
+browserstackLocal: false
+testObservability: true

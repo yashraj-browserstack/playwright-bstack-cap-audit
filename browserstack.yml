@@ -1,0 +1,51 @@
+# Built from BrowserStack's own Playwright capability generator.
+# All Selenium-exclusive capabilities from the Selenium exhaustive list are also
+# included to test whether BrowserStack's Playwright SDK accepts / ignores / errors on them.
+
+userName: ${BROWSERSTACK_USERNAME}
+accessKey: ${BROWSERSTACK_ACCESS_KEY}
+
+framework: playwright              # REQUIRED for Playwright SDK — without this SDK treats yml as Selenium
+source: node-js-playwright-sample-sdk:v1
+
+projectName: playwright-cap-audit
+buildName: playwright-cap-audit
+
+# ── Artifact capabilities ─────────────────────────────────────────────────────
+debug: true
+video: true
+networkLogs: true
+consoleLogs: verbose
+seleniumLogs: true                # ⚠️ Selenium-specific — testing if SDK tolerates it
+telemetryLogs: true
+
+# ── Behaviour capabilities ────────────────────────────────────────────────────
+geoLocation: US
+timezone: New_York
+resolution: 1920x1080
+idleTimeout: 300
+maskBasicAuth: true
+maskCommands: setValues,getValues,setCookies,getCookies   # ⚠️ Selenium-specific
+autoWait: 5                       # ⚠️ Selenium-specific
+bfcache: 0                        # ⚠️ IE11-specific
+wsLocalSupport: true
+disableCorsRestrictions: true
+
+browserstackLocal: false
+
+# ── Platforms (taken from BrowserStack's Playwright capability generator) ────
+# Single platform to start, so one run = one session per test = 22 sessions.
+# Uncomment extra platforms to audit Firefox / WebKit too.
+platforms:
+  - os: Windows
+    osVersion: 11
+    browserName: chrome
+    browserVersion: latest
+  # - os: OS X
+  #   osVersion: Ventura
+  #   browserName: playwright-webkit
+  #   browserVersion: latest
+  # - os: Windows
+  #   osVersion: 11
+  #   browserName: playwright-firefox
+  #   browserVersion: latest

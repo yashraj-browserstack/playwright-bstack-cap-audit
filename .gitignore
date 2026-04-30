@@ -1,0 +1,26 @@
+## Dependencies
+node_modules/
+
+## Run output (regenerated on every audit run — contains real BrowserStack session IDs)
+capability-audit-report.json
+capability-audit-report.xlsx
+audit-run*.log
+probe.log
+test-results/
+test-results.json
+log/
+
+## Environment / credentials (never commit)
+.env
+.env.*
+browserstack-credentials.json
+
+## OS / editor noise
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+## APS-ticket-specific verification scripts (separate work)
+verify-aps-*.js
+verify-aps-*.log
