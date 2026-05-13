@@ -48,11 +48,34 @@ Outputs (gitignored — regenerated each run):
 
 ## Important: Playwright version pinning
 
-BrowserStack's Playwright CDP endpoint silently closes connections from unsupported client versions (WebSocket close code 1005, no error message — the connection just dies after ~6-9 seconds).
+BrowserStack's Playwright CDP endpoint silently closes connections from certain Playwright client versions (WebSocket close code 1005, no error message — the connection just dies after ~6-9 seconds).
 
 This repo pins `playwright@1.42.1` and passes `'client.playwrightVersion': '1.42.1'` in the caps object. Do **not** bump Playwright without first verifying with `node probe.js` that the new version still completes a CDP handshake against `cdp.browserstack.com`.
 
-This compatibility gap is itself one of the action items raised by the audit (`ENG-4` in the Confluence brief).
+Production data (90-day BigQuery analysis in the platform-audit repo) shows modern PW versions 1.50–1.59.1 do connect successfully — the precise unsupported set is narrower than the audit pin suggests. The real version-compatibility issue surfaces as `Unknown scheme for Params: <method>` errors mid-session when newer PW protocol methods are called (`Page.snapshotForAI`, `setDefaultTimeoutNoReply` family, etc.). See `ENG-4` for the reframed scope.
+
+---
+
+## ENG-N action item index
+
+Engineering action items raised by this audit are tracked in the [Confluence task brief](https://browserstack.atlassian.net/wiki/spaces/PROD/pages/6180503642) and elaborated with reproduction steps, session evidence, and production usage data in the [eng-verification dossier](https://github.com/yashraj-browserstack/playwright-bstack-platform-audit/tree/main/eng-verification) in the platform-audit repo.
+
+| Tag | Where surfaced in this repo | Topic | Tier |
+|-----|----------------------------|-------|------|
+| ENG-1 | `capability-support-matrix.csv` — `networkLogs` row | HAR / network-logs propagation on PW (79 users in 90 d) | Tier 2 |
+| ENG-2 | `capability-support-matrix.csv` — `telemetryLogs` row | Telemetry logs (1 user — drop, doc-cleanup) | Doc cleanup |
+| ENG-3 | `capability-support-matrix.csv` — `resolution` row | Resolution propagation on PW (398 users) | Tier 1 |
+| ENG-4 | This README (above) | PW version compatibility — newer protocol methods (~400 users) | Tier 2 |
+| ENG-5 | `capability-support-matrix.csv` — `safari.*` row | `safari.*` caps on PW (1 user — drop, doc-cleanup) | Doc cleanup |
+| ENG-6 | `capability-support-matrix.csv` — `localIdentifier` row | Local tunnel propagation (1,726 users silent-fail + 1,048 disconnect) | 🔥 Tier 1 |
+| ENG-7 | This README (below — Layout section) | Multi-language PW SDK parity (Java/C#) | Tier 2 |
+| ENG-8 | `capability-support-matrix.csv` — `networkProfile` row | Mobile networkProfile on PW (6+7 users — drop, doc-cleanup) | Doc cleanup |
+| ENG-9 | Platform-audit repo only | REST API 504s (cross-framework infra) | Tier 1 |
+| ENG-10 | Platform-audit repo only | Crash logs / terminal logs (1,031 users) | 🔥 Tier 1 |
+| ENG-11 | `capability-support-matrix.csv` — `region / dataCenter` row | DC region cap (6 users — hard-verified no-op on both Selenium AND PW) | Doc cleanup |
+| ENG-12 | `capability-support-matrix.csv` — `chromeOptions.args` row | chromeOptions.args (11 users — see PRD [Confluence/6200099061](https://browserstack.atlassian.net/wiki/spaces/PROD/pages/6200099061)) | Doc cleanup |
+
+ENG-9 and ENG-10 do not have direct rows in this repo's CSV because they surfaced from the broader platform audit (REST API behaviour and failure-mode telemetry), not from per-cap CDP probing.
 
 ---
 
